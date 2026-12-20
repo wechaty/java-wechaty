@@ -402,12 +402,12 @@ class GrpcPuppet(puppetOptions: PuppetOptions) : Puppet(puppetOptions) {
             payload.avatar = response.avatar
             payload.city = response.city
             payload.friend = response.friend
-            payload.gender = ContactGender.getByCode(response.gender.number)
+            payload.gender = ContactGender.getByCode(response.genderValue)
             payload.name = response.name
             payload.province = response.province
             payload.signature = response.signature
             payload.star = response.star
-            payload.type = ContactType.getByCode(response.type.number)
+            payload.type = ContactType.getByCode(response.typeValue)
             payload.weixin = response.weixin
             payload
         }
@@ -477,10 +477,10 @@ class GrpcPuppet(puppetOptions: PuppetOptions) : Puppet(puppetOptions) {
             val response = grpcClient!!.friendshipPayload(request)
             val payload = FriendshipPayload()
 
-            payload.scene = FriendshipSceneType.getByCode(response.scene.number)
+            payload.scene = FriendshipSceneType.getByCode(response.sceneValue)
             payload.stranger = response.stranger
             payload.ticket = response.ticket
-            payload.type = FriendshipType.getByCode(response.type.number)
+            payload.type = FriendshipType.getByCode(response.typeValue)
             payload.contactId = response.contactId
             payload.id = response.id
 
@@ -662,7 +662,7 @@ class GrpcPuppet(puppetOptions: PuppetOptions) : Puppet(puppetOptions) {
             payload.mentionIdList = response.mentionIdsList
             payload.roomId = response.roomId
             payload.timestamp = response.timestamp
-            payload.type = MessageType.getByCode(response.type.number)
+            payload.type = MessageType.getByCode(response.typeValue)
             payload.toId = response.toId
             payload
         }
